@@ -1,0 +1,5 @@
+# BundleScope scope file: one host per line (exact hosts unless --include-subdomains).
+# Lines starting with # are comments. Optional port and *.wildcard are supported.
+app.example.com
+api.example.com
+*.assets.example.com

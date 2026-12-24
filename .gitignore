@@ -1,0 +1,71 @@
+# BundleScope scan outputs, exports and evidence
+bundlescope-out/
+bundlescope-out-*/
+bundlescope-out*/
+bundlescope-watch/
+bundlescope-watch-*/
+bundlescope-state/
+bundlescope-state-*/
+bundlescope-export.zip
+*-with-snapshot.zip
+report.html
+findings.json
+ui_data.json
+summary.md
+endpoints.csv
+SENSITIVE-EVIDENCE-WARNING.txt
+snapshot/
+**/snapshot/
+
+# Local state directories (default state normally lives in ~/.bundlescope)
+.bundlescope/
+**/.bundlescope/
+.bundlescope-state/
+state/
+.state/
+state-*/
+
+# Auth header files and environment secrets
+*header*.txt
+*headers*.txt
+headers.txt
+headers/
+*.header
+*.headers
+*.header.json
+.env
+.env.*
+.env*
+!.env.example
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local/tmp outputs
+/tmp/
+tmp/
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+.history/

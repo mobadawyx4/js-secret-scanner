@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "description": "Synthetic BundleScope corpus covering planted secret encodings, public identifiers, review signals and benign decoys.",
+  "expected_findings": [
+    {
+      "id": "plain_stripe",
+      "file": "js/plain_env.js",
+      "type": "stripe_secret_key",
+      "classification": "likely_secret",
+      "fingerprint": "f9cfdab99cc4c5360f05aea28791b0e9b178dc60ff67a163aea9ce8d7cc20796"
+    },
+    {
+      "id": "plain_db",
+      "file": "js/plain_env.js",
+      "type": "db_connection_string",
+      "classification": "likely_secret",
+      "fingerprint": "a52c19f3e5dd93fae253ec00b97872505860e6576e706eda01536cd4653500b8"
+    },
+    {
+      "id": "plain_jwt_secret",
+      "file": "js/plain_env.js",
+      "type": "jwt_signing_secret",
+      "classification": "likely_secret",
+      "fingerprint": "1209b3c70afb2b9f7ddb89e2c73c762564274753ee4d929dc24f99002d27c0c9"
+    },
+    {
+      "id": "plain_oauth",
+      "file": "js/plain_env.js",
+      "type": "public_oauth_client_id",
+      "classification": "intended_public",
+      "fingerprint": "2497be3cb2efaa8fe6654430454267de8060135eccf3ff8d203c74c4a888b879"
+    },
+    {
+      "id": "plain_firebase",
+      "file": "js/plain_env.js",
+      "type": "firebase_api_key",
+      "classification": "intended_public",
+      "fingerprint": "50563adb212e288aaff7fab3721109779c2b0478a7ef7efc176daddde17fc6a5"
+    },
+    {
+      "id": "plain_pk",
+      "file": "js/plain_env.js",
+      "type": "stripe_publishable_key",
+      "classification": "intended_public",
+      "fingerprint": "4ab241751417ba177c83f35276a21fecb1906af715555b7ce9ffeea67ef924b1"
+    },
+    {
+      "id": "plain_sentry",
+      "file": "js/plain_env.js",
+      "type": "sentry_dsn",
+      "classification": "intended_public",
+      "fingerprint": "d789ad3e44679aa056dca8664e6ba92097ccb9734772e72598c9599ed7d22768"
+    },
+    {
+      "id": "plain_analytics",
+      "file": "js/plain_env.js",
+      "type": "analytics_id",
+      "classification": "intended_public",
+      "fingerprint": "a4bd75719a43e99adf73e07efc7ca1055a9fc6632c242eba63aa684af65cee40"
+    },
+    {
+      "id": "plain_debug",
+      "file": "js/plain_env.js",
+      "type": "debug_endpoint",
+      "classification": "review",
+      "fingerprint": "599b544a19d427e484a7bc2f2b1c2b1731619d3ad82e7c0fea6db2c941d8a26a"
+    },
+    {
+      "id": "plain_flag",
+      "file": "js/plain_env.js",
+      "type": "feature_flag",
+      "classification": "review",
+      "fingerprint": "638c5135d6647e237b5b161a5fdcdde31967f4c33813a142f0c1516df0c1dc6a"
+    },
+    {
+      "id": "plain_role",
+      "file": "js/plain_env.js",
+      "type": "role_permission",
+      "classification": "review",
+      "fingerprint": "cb026d01a74fa1aa31e9aba6b66210396079dedf239fe2188a3c4f03f03d29ca"
+    },
+    {
+      "id": "plain_internal",
+      "file": "js/plain_env.js",
+      "type": "internal_hostname",
+      "classification": "review",
+      "fingerprint": "0ed153abda8cd1b2ceb9289368c281943318b450a114fde80bee6703dc5427b6"
+    },
+    {
+      "id": "concat_webhook",
+      "file": "js/split_concat.js",
+      "type": "webhook_signing_secret",
+      "classification": "likely_secret",
+      "fingerprint": "d55d74f7caed74d96eda67cad45d8605a6b221e06dfc25e15b50ba8146387d21"
+    },
+    {
+      "id": "template_stripe",
+      "file": "js/template.js",
+      "type": "stripe_secret_key",
+      "classification": "likely_secret",
+      "fingerprint": "462bbdfca863e031bc13fe6ab0259ded6839d4886c2f625fa27484bc62a13eca"
+    },
+    {
+      "id": "base64_stripe",
+      "file": "js/base64.js",
+      "type": "stripe_secret_key",
+      "classification": "likely_secret",
+      "fingerprint": "eedfecdfc9a7a8417bc76207406f75b9fae4a1018d9012b55c528fcfd3532770"
+    },
+    {
+      "id": "hex_webhook",
+      "file": "js/hex.js",
+      "type": "webhook_signing_secret",
+      "classification": "likely_secret",
+      "fingerprint": "71779f60a72449673c7477a3a791bc6697f6b011732557eb902cb7846a2689f4"
+    },
+    {
+      "id": "charcode_stripe",
+      "file": "js/charcode.js",
+      "type": "stripe_secret_key",
+      "classification": "likely_secret",
+      "fingerprint": "af97982f125777bcc7dacae5b1ed513e6755c114362cd2587f86430a534aa560"
+    },
+    {
+      "id": "escapes_stripe",
+      "file": "js/escapes.js",
+      "type": "stripe_secret_key",
+      "classification": "likely_secret",
+      "fingerprint": "47880078995ba9c0583e3f3701e672515a7e29244755ffc84d8c7d8e31122023"
+    },
+    {
+      "id": "json_blob_stripe",
+      "file": "js/json_blob.js",
+      "type": "stripe_secret_key",
+      "classification": "likely_secret",
+      "fingerprint": "d1082bc913062ed33e1c2663f053f84761329831358d23bce667726b4673254d"
+    },
+    {
+      "id": "json_blob_flag",
+      "file": "js/json_blob.js",
+      "type": "feature_flag",
+      "classification": "review",
+      "fingerprint": "18941e4859ee68b3e6e77b1c05a8e35a38c45ad3730264ae1d47c02a9a642079"
+    },
+    {
+      "id": "sourcemap_secret",
+      "file": "src/corpus_original.ts",
+      "type": "stripe_secret_key",
+      "classification": "likely_secret",
+      "fingerprint": "5799d1718150ada8e8ee7448dd3027c03e0d55fbc15e1c0cefb320b82f2c351c"
+    },
+    {
+      "id": "json_asset_secret",
+      "file": "js/config.json",
+      "type": "stripe_secret_key",
+      "classification": "likely_secret",
+      "fingerprint": "d656df21e0f87a7499d1348b48b23ff1a9b9af4ec7aef16aaf78656d366cec0f"
+    },
+    {
+      "id": "json_asset_flag",
+      "file": "js/config.json",
+      "type": "feature_flag",
+      "classification": "review",
+      "fingerprint": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "key_path": "$.featureFlags.newCheckout"
+    },
+    {
+      "id": "json_asset_flag2",
+      "file": "js/config.json",
+      "type": "feature_flag",
+      "classification": "review",
+      "fingerprint": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "key_path": "$.featureFlags.legacySearch"
+    },
+    {
+      "id": "json_asset_role1",
+      "file": "js/config.json",
+      "type": "role_permission",
+      "classification": "review",
+      "fingerprint": "aef3b96577d26d6924f8fc2e1b423b35758ef99fc451c10a092706b30ddd2519"
+    },
+    {
+      "id": "json_asset_role2",
+      "file": "js/config.json",
+      "type": "role_permission",
+      "classification": "review",
+      "fingerprint": "ef5f223f0eab37527480c7b608685204235ffd043ef7e3844496cdb85a9d92e4"
+    },
+    {
+      "id": "json_asset_firebase",
+      "file": "js/config.json",
+      "type": "firebase_api_key",
+      "classification": "intended_public",
+      "fingerprint": "50563adb212e288aaff7fab3721109779c2b0478a7ef7efc176daddde17fc6a5"
+    },
+    {
+      "id": "json_asset_pk",
+      "file": "js/config.json",
+      "type": "stripe_publishable_key",
+      "classification": "intended_public",
+      "fingerprint": "4ab241751417ba177c83f35276a21fecb1906af715555b7ce9ffeea67ef924b1"
+    }
+  ],
+  "expected_endpoints": [
+    {
+      "method": "GET",
+      "endpoint": "/api/corpus/users/{id}",
+      "query_params": [
+        "expand",
+        "include"
+      ],
+      "auth_hints": [
+        "Authorization: Bearer"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/corpus/users",
+      "body_params": [
+        "displayName",
+        "email",
+        "role"
+      ],
+      "auth_hints": [
+        "X-CSRF-Token"
+      ]
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/corpus/orders",
+      "body_params": [
+        "coupon",
+        "items",
+        "quantity",
+        "sku"
+      ],
+      "auth_hints": [
+        "X-CSRF-Token"
+      ],
+      "source_suffix": "config.json"
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/corpus/orders/{id}"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/corpus/sourcemap/original",
+      "source_suffix": "src/corpus_original.ts"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/corpus/orders",
+      "query_params": [
+        "cursor",
+        "limit",
+        "status"
+      ],
+      "source_suffix": "config.json"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/graphql",
+      "graphql_operation": "CorpusUser",
+      "graphql_type": "query",
+      "graphql_variables": [
+        "id"
+      ]
+    }
+  ],
+  "decoys": [
+    "your_api_key_here",
+    "{{TEST_CORPUS_SK_DECOY}}",
+    "123e4567-e89b-12d3-a456-426614174000",
+    "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  ]
+}

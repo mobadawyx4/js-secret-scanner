@@ -1,0 +1,27 @@
+{
+  "apiBaseUrl": "/api",
+  "graphqlEndpoint": "/graphql",
+  "endpoints": [
+    {
+      "name": "listOrders",
+      "method": "GET",
+      "url": "/api/orders?status=open&limit=50",
+      "params": { "cursor": "string" },
+      "headers": { "Authorization": "Bearer ${token}" }
+    },
+    {
+      "name": "createOrder",
+      "method": "POST",
+      "url": "/api/orders",
+      "data": { "items": "array", "coupon": "string" },
+      "headers": { "X-CSRF-Token": "${csrf}" }
+    }
+  ],
+  "featureFlags": { "newCheckout": true, "legacySearch": false },
+  "roles": ["ROLE_USER", "ROLE_ADMIN"],
+  "apiKey": "{{TEST_FIXTURE_SK_CONFIG}}",
+  "publicConfig": {
+    "firebase": { "apiKey": "{{FIREBASE_KEY}}" },
+    "stripeKey": "{{TEST_FIXTURE_PK_CONFIG}}"
+  }
+}

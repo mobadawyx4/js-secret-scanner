@@ -1,0 +1,12 @@
+{
+  "version": 3,
+  "file": "sourcemap_bundle.js",
+  "sources": [
+    "webpack:///src/corpus_original.ts"
+  ],
+  "sourcesContent": [
+    "export const sourceOnlySecret = \"{{TEST_CORPUS_SK_SOURCEMAP}}\";\nexport function original() { return fetch(\"/api/corpus/sourcemap/original?via=map\"); }\n"
+  ],
+  "names": [],
+  "mappings": "AAAA"
+}

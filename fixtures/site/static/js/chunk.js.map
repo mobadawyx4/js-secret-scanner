@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "file": "chunk.js",
+  "sources": ["webpack:///src/chunk.ts"],
+  "names": [],
+  "mappings": "AAAA;AACA;AACA"
+}

@@ -1,0 +1,43 @@
+{
+  "apiBaseUrl": "/api/corpus",
+  "apiKey": "{{TEST_CORPUS_SK_CONFIG}}",
+  "featureFlags": {
+    "newCheckout": true,
+    "legacySearch": false
+  },
+  "roles": [
+    "ROLE_USER",
+    "ROLE_ADMIN"
+  ],
+  "publicConfig": {
+    "firebase": {
+      "apiKey": "{{TEST_CORPUS_FIREBASE}}"
+    },
+    "stripeKey": "{{TEST_CORPUS_PK}}"
+  },
+  "endpoints": [
+    {
+      "name": "listOrders",
+      "method": "GET",
+      "url": "/api/corpus/orders?status=open&limit=50",
+      "params": {
+        "cursor": "string"
+      },
+      "headers": {
+        "Authorization": "Bearer ${token}"
+      }
+    },
+    {
+      "name": "createOrder",
+      "method": "POST",
+      "url": "/api/corpus/orders",
+      "data": {
+        "items": "array",
+        "coupon": "string"
+      },
+      "headers": {
+        "X-CSRF-Token": "${csrf}"
+      }
+    }
+  ]
+}

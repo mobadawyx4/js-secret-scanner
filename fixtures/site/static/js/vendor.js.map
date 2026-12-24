@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "file": "vendor.js",
+  "sources": ["webpack:///src/vendor-original.ts"],
+  "sourcesContent": ["export const sourceOnlySecret = \"{{TEST_FIXTURE_SK_VENDOR_MAP}}\";\nexport function loadFromOriginal() { return fetch('/api/source-map-endpoint?via=original'); }\n"],
+  "names": [],
+  "mappings": "AAAA"
+}

@@ -1,0 +1,33 @@
+{
+  "in_scope_pages": ["/", "/about.html", "/redirect-in-scope"],
+  "in_scope_js": [
+    "/static/js/app.js",
+    "/static/js/vendor.js",
+    "/static/js/module.mjs",
+    "/static/js/lazy.js",
+    "/static/js/worker.js",
+    "/sw.js",
+    "/static/js/chunk.js",
+    "/static/js/about.js",
+    "/#inline-js-1"
+  ],
+  "in_scope_maps": ["/static/js/vendor.js.map", "/static/js/chunk.js.map"],
+  "in_scope_json": ["/asset-manifest.json", "/config.json", "/#inline-json-1"],
+  "out_of_scope_markers": [
+    "/cdn/analytics.js",
+    "/api/out-of-scope",
+    "/js/out-of-scope-chunk.js",
+    "/cdn/vendor.js",
+    "/redirected-page",
+    "/redirected.js",
+    "/external-page",
+    "/img/logo.png",
+    "/cdn/about-widget.js"
+  ],
+  "expected_finding_types": [
+    "stripe_secret_key", "firebase_api_key", "stripe_publishable_key", "sentry_dsn",
+    "analytics_id", "bearer_token", "webhook_signing_secret", "private_key",
+    "db_connection_string", "jwt_signing_secret", "public_oauth_client_id", "feature_flag",
+    "role_permission", "debug_endpoint", "internal_hostname"
+  ]
+}

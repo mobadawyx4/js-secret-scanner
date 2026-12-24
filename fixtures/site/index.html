@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BundleScope fixture site</title>
+  <link rel="manifest" href="/asset-manifest.json">
+  <link rel="modulepreload" href="/static/js/module.mjs">
+  <script src="/static/js/app.js" defer></script>
+  <script src="/static/js/vendor.js"></script>
+  <script src="{{OUT_OF_SCOPE}}/cdn/analytics.js"></script>
+  <script id="__BOOTSTRAP__" type="application/json">{"apiBase":"/api","featureFlag":"checkout_v2_enabled","publicKey":"{{TEST_FIXTURE_PK_INLINE}}","note":"<img src=x onerror=alert(1)>"}</script>
+  <script>window.__INLINE_TOKEN__ = "{{TEST_FIXTURE_SK_INLINE}}";</script>
+</head>
+<body>
+  <h1>Fixture site</h1>
+  <a href="/about.html">About</a>
+  <a href="/redirect-in-scope">In-scope redirect</a>
+  <a href="/redirect-out">Out-of-scope redirect</a>
+  <a href="{{OUT_OF_SCOPE}}/external-page">External page</a>
+  <img src="{{OUT_OF_SCOPE}}/img/logo.png" alt="logo">
+</body>
+</html>
