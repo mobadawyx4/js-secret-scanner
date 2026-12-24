@@ -107,7 +107,7 @@ class ReportRedactionTests(unittest.TestCase):
         self.assertFalse(any(n.startswith("snapshot/") for n in names))
         joined = b"".join(z.read(n) for n in names)
         self.assertNotIn(SECRET.encode(), joined)
-        self.assertIn(b"Redacted BundleScope export", joined)
+        self.assertIn(b"Redacted js-secret-scanner export", joined)
 
     def test_snapshot_zip_warns_and_contains_raw_blobs_but_redacted_reports(self):
         z = zipfile.ZipFile(io.BytesIO(build_export_zip(self.out, include_snapshot=True)))

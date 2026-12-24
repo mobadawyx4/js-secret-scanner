@@ -87,7 +87,7 @@ class HttpClient:
                  auth_headers: Optional[Dict[str, str]] = None,
                  auth_origins: Optional[Iterable[str]] = None,
                  max_redirects: int = 5, backoff_base: float = 0.5,
-                 sleeper=None, clock=None, user_agent: str = "BundleScope/0.1"):
+                 sleeper=None, clock=None, user_agent: str = "js-secret-scanner/0.1"):
         self.scope = scope
         self.rate = float(rate)
         self.timeout = float(timeout)

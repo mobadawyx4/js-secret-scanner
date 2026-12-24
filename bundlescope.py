@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""BundleScope single-command entry point.
+"""Compatibility shim for js-secret-scanner.
 
-Examples:
-    python3 bundlescope.py https://app.example.com --scope scope.txt
-    python3 bundlescope.py --ui
+Prefer the new entry point:
+    python3 js-secret-scanner.py https://app.example.com --scope scope.txt
+    python3 js-secret-scanner.py --ui
+
+Existing bundlescope.py invocations continue to work.
 """
 import sys
 

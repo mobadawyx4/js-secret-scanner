@@ -41,7 +41,7 @@ class UISecurityTests(unittest.TestCase):
         s, hs, raw = self.ui.request("GET", "/?token=" + quote(self.ui.token), token=False)
         self.assertEqual(s, 200)
         body = raw.decode("utf-8")
-        self.assertIn("BundleScope", body)
+        self.assertIn("js-secret-scanner", body)
         self.assertEqual(hs.get("x-frame-options"), "DENY")
         self.assertEqual(hs.get("x-content-type-options"), "nosniff")
         self.assertEqual(hs.get("referrer-policy"), "no-referrer")
@@ -63,7 +63,7 @@ class UISecurityTests(unittest.TestCase):
     def test_state_csrf_origin_referer_sec_fetch_and_no_cors(self):
         s, hs, state, _ = self.ui.json_request("GET", "/api/state")
         self.assertEqual(s, 200)
-        self.assertEqual(state["app"], "BundleScope")
+        self.assertEqual(state["app"], "js-secret-scanner")
         self.assertEqual(state["csrf_token"], self.ui.csrf)
         self.assertEqual(set(state["presets"]), {"quick", "standard", "deep"})
         self.assertIn("runs", state)

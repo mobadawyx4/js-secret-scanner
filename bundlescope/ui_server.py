@@ -1,4 +1,4 @@
-"""Local-only web UI server for BundleScope (stdlib http.server, loopback only)."""
+"""Local-only web UI server for js-secret-scanner (stdlib http.server, loopback only)."""
 from __future__ import annotations
 
 import hmac
@@ -283,7 +283,7 @@ class WatchManager:
                 "interval_seconds": self.interval_seconds, "config": self.config,
                 "target": self.target, "domain": self.domain, "events": self.events[-50:],
                 "last_diff_summary": self.last_diff_summary, "last_run_id": self.last_run_id,
-                "last_check": self.last_check, "note": "active only while BundleScope UI process is running",
+                "last_check": self.last_check, "note": "active only while js-secret-scanner UI process is running",
             })
         except Exception:
             pass
@@ -440,7 +440,7 @@ class BundleScopeServer(ThreadingHTTPServer):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "BundleScopeUI"
+    server_version = "js-secret-scannerUI"
     sys_version = ""
     protocol_version = "HTTP/1.1"
 
@@ -671,7 +671,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/state":
             runs = self._runs_summary()
             self._send_json(200, {
-                "app": "BundleScope", "version": "1.0.0", "csrf_token": self.server.csrf_token,
+                "app": "js-secret-scanner", "version": "1.0.0", "csrf_token": self.server.csrf_token,
                 "presets": PRESETS, "runs": runs, "jobs": self.server.jobs.list(),
                 "watch": self.server.watch.status(), "started_at": self.server.server_started_at,
             })
@@ -754,7 +754,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             suffix = "-with-snapshot" if include_snapshot else ""
             self._send_bytes(200, body, "application/zip",
-                             {"Content-Disposition": 'attachment; filename="bundlescope-%s%s.zip"' % (run_id, suffix)})
+                             {"Content-Disposition": 'attachment; filename="js-secret-scanner-%s%s.zip"' % (run_id, suffix)})
             return
 
         if path == "/api/suppressions":
@@ -1032,7 +1032,7 @@ def serve_ui(port: int = 8765, state: Optional[StateStore] = None,
              open_browser: bool = True) -> None:
     httpd = make_server(port=port, state=state, open_browser=open_browser)
     url = httpd.ui_url
-    print("BundleScope UI listening on 127.0.0.1:%d (loopback only)" % httpd.server_address[1])
+    print("js-secret-scanner UI listening on 127.0.0.1:%d (loopback only)" % httpd.server_address[1])
     print("Open this URL (includes a per-session access token):")
     print(url)
     print("Press Ctrl+C to stop. No external assets, CDNs, or notifications are used.")
@@ -1053,4 +1053,4 @@ def serve_ui(port: int = 8765, state: Optional[StateStore] = None,
         except Exception:
             pass
         httpd.server_close()
-        print("\nBundleScope UI stopped.")
+        print("\njs-secret-scanner UI stopped.")

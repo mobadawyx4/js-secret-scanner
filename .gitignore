@@ -1,4 +1,4 @@
-# BundleScope scan outputs, exports and evidence
+# js-secret-scanner scan outputs, exports and evidence (old bundlescope-* names kept for compatibility)
 bundlescope-out/
 bundlescope-out-*/
 bundlescope-out*/
@@ -7,6 +7,14 @@ bundlescope-watch-*/
 bundlescope-state/
 bundlescope-state-*/
 bundlescope-export.zip
+js-secret-scanner-out/
+js-secret-scanner-out-*/
+js-secret-scanner-out*/
+js-secret-scanner-watch/
+js-secret-scanner-watch-*/
+js-secret-scanner-state/
+js-secret-scanner-state-*/
+js-secret-scanner-export.zip
 *-with-snapshot.zip
 report.html
 findings.json

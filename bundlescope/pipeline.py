@@ -466,7 +466,7 @@ def run_scan(req: ScanRequest) -> Dict[str, Any]:
     domain = (scope.primary() if scope else "") or req.options.get("domain") or "local"
     if not domain:
         domain = "local"
-    out_dir = Path(req.out_dir).expanduser().resolve() if req.out_dir else Path.cwd() / ("bundlescope-out-" + domain.replace("/", "_"))
+    out_dir = Path(req.out_dir).expanduser().resolve() if req.out_dir else Path.cwd() / ("js-secret-scanner-out-" + domain.replace("/", "_"))
     if req.state is not None and req.out_dir and not Path(req.out_dir).is_absolute():
         # UI hands absolute paths; keep relative paths relative to cwd for CLI.
         pass
@@ -534,7 +534,7 @@ def run_scan(req: ScanRequest) -> Dict[str, Any]:
                 timeout=float(opts.get("timeout", 20.0)), retries=int(opts.get("retries", 2)),
                 max_file_bytes=int(float(opts.get("max_file_mb", 10)) * 1024 * 1024),
                 max_total_bytes=int(float(opts.get("max_total_mb", 250)) * 1024 * 1024),
-                user_agent="BundleScope/1.0", auth_headers=auth_headers, auth_origins=auth_origins,
+                user_agent="js-secret-scanner/1.0", auth_headers=auth_headers, auth_origins=auth_origins,
                 cancel_event=cancel_event, progress_callback=progress_cb,
             )
             collector = Collector(

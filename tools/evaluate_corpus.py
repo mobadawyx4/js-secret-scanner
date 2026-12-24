@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate BundleScope finding extraction against the synthetic corpus labels."""
+"""Evaluate js-secret-scanner finding extraction against the synthetic corpus labels."""
 from __future__ import annotations
 
 import argparse
@@ -151,7 +151,7 @@ def main(argv: List[str] = None) -> int:
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print("BundleScope corpus evaluation")
+        print("js-secret-scanner corpus evaluation")
         print("  TP=%d FP=%d FN=%d" % (report["tp"], report["fp"], report["fn"]))
         print("  precision=%.4f recall=%.4f f1=%.4f" % (report["precision"], report["recall"], report["f1"]))
         print("  endpoints matched=%d/%d recall=%.4f" % (

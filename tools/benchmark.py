@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the deterministic BundleScope benchmark: synthetic corpus + local fixture site."""
+"""Run the deterministic js-secret-scanner benchmark: synthetic corpus + local fixture site."""
 from __future__ import annotations
 
 import argparse
@@ -97,7 +97,7 @@ def main(argv: List[str] = None) -> int:
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print("BundleScope benchmark")
+        print("js-secret-scanner benchmark")
         print("  Corpus: TP=%d FP=%d FN=%d precision=%.4f recall=%.4f f1=%.4f decoys=%d" % (
             corpus_report["tp"], corpus_report["fp"], corpus_report["fn"],
             corpus_report["precision"], corpus_report["recall"], corpus_report["f1"],

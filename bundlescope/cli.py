@@ -19,11 +19,11 @@ VERSION = "1.0.0"
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="bundlescope.py",
-        description="BundleScope — scope-gated JS/JSON/source-map collection, secret triage, endpoint inventory, snapshots and a local UI (Python stdlib only).",
+        prog="js-secret-scanner.py",
+        description="js-secret-scanner — scope-gated JS/JSON/source-map collection, secret triage, endpoint inventory, snapshots and a local UI (Python stdlib only).",
     )
     p.add_argument("target", nargs="?", default="", help="Target URL or domain (e.g. https://app.example.com)")
-    p.add_argument("--version", action="version", version="BundleScope " + VERSION)
+    p.add_argument("--version", action="version", version="js-secret-scanner " + VERSION)
 
     scope = p.add_argument_group("scope")
     scope.add_argument("--scope", default="", metavar="FILE", help="Scope file (one host per line; exact hosts by default)")
@@ -51,13 +51,13 @@ def build_parser() -> argparse.ArgumentParser:
     cfg.add_argument("--no-snapshot", action="store_true", help="Do not write raw snapshot blobs under <out>/snapshot")
 
     out = p.add_argument_group("output")
-    out.add_argument("--out", default="", metavar="DIR", help="Output directory (default: ./bundlescope-out-<domain>)")
+    out.add_argument("--out", default="", metavar="DIR", help="Output directory (default: ./js-secret-scanner-out-<domain>)")
     out.add_argument("--show-secrets", action="store_true", help="Explicitly include raw extracted values in findings.json/report.html (default: masked)")
     out.add_argument("--diff-from", default="", metavar="DIR", help="Compare against a previous output directory")
     out.add_argument("--suppressions", default="", metavar="FILE", help="Suppressions JSON to apply to this run")
     out.add_argument("--export-zip", nargs="?", const="__default__", default="", metavar="FILE", help="Write a ZIP export (redacted reports only by default)")
     out.add_argument("--zip-include-snapshot", action="store_true", help="With --export-zip, include raw snapshot blobs (sensitive evidence)")
-    out.add_argument("--state-dir", default="", metavar="DIR", help="Persistent state directory for suppressions/notes/runs (default: ~/.bundlescope)")
+    out.add_argument("--state-dir", default="", metavar="DIR", help="Persistent state directory for suppressions/notes/runs (default: ~/.bundlescope, kept for compatibility)")
     out.add_argument("--watch", type=int, default=0, metavar="SECONDS", help="Rescan locally in-process every N seconds and diff against the previous run")
     out.add_argument("--quiet", action="store_true", help="Only print errors and output paths")
 
@@ -96,7 +96,7 @@ def _print_summary(result: Dict[str, Any], quiet: bool = False) -> None:
     run = data.get("run", {})
     summary = data.get("summary", {})
     scope = data.get("scope", {})
-    print("BundleScope run %s — %s" % (run.get("id", result.get("id", "")), run.get("status", result.get("status", ""))))
+    print("js-secret-scanner run %s — %s" % (run.get("id", result.get("id", "")), run.get("status", result.get("status", ""))))
     if quiet:
         print("Output: %s" % result["out_dir"])
         return
@@ -162,7 +162,7 @@ def _run_watch(args: argparse.Namespace, state: StateStore) -> int:
     base_target = args.target or "local"
     from .pipeline import normalize_domain
     domain = normalize_domain(args.target) or "local"
-    base = Path(args.out).expanduser().resolve() if args.out else (Path.cwd() / ("bundlescope-watch-" + domain))
+    base = Path(args.out).expanduser().resolve() if args.out else (Path.cwd() / ("js-secret-scanner-watch-" + domain))
     base.mkdir(parents=True, exist_ok=True)
     previous_dir = ""
     cycle = 0
@@ -234,7 +234,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         try:
             data = export_zip_for_dir(result["out_dir"], include_snapshot=bool(args.zip_include_snapshot))
             if args.export_zip == "__default__":
-                zpath = Path(result["out_dir"]) / "bundlescope-export.zip"
+                zpath = Path(result["out_dir"]) / "js-secret-scanner-export.zip"
             else:
                 zpath = Path(args.export_zip).expanduser().resolve()
             zpath.write_bytes(data)

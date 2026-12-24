@@ -1,10 +1,10 @@
-# BundleScope
+# js-secret-scanner
 
-BundleScope is a **zero-dependency Python 3 standard-library** tool for authorized JavaScript/JSON attack-surface triage. It collects in-scope pages, scripts, chunks, manifests, source maps and JSON; analyzes secrets, public identifiers and review items; extracts endpoints; writes redacted reports and raw evidence snapshots; and provides a local-only web UI and JSON-input workflow.
+js-secret-scanner is a **zero-dependency Python 3 standard-library** tool that scans a website's JavaScript for exposed secrets and endpoints. It is scope-gated: it collects in-scope pages, scripts, chunks, manifests, source maps and JSON; classifies secrets, public identifiers and review items; extracts endpoints; writes redacted reports and raw evidence snapshots; and includes a local-only web UI and JSON-input workflow.
 
 No pip packages, external scanners, cloud services, API keys, CDNs, remote fonts or external web assets are used.
 
-> **Authorized use only.** Only scan domains and assets you own or have explicit written permission to test. BundleScope defaults to exact-host scope and never requests out-of-scope hosts; verify your target and scope before every run.
+> **Authorized use only.** Only scan domains and assets you own or have explicit written permission to test. js-secret-scanner defaults to exact-host scope and never requests out-of-scope hosts; verify your target and scope before every run.
 >
 > **Raw snapshot warning.** Collected snapshot blobs (`snapshot/blobs/*`) are saved verbatim and may contain secrets, tokens, or personal data. Treat output directories and snapshot ZIP exports as sensitive evidence. Reports are redacted by default; snapshots are not.
 
@@ -12,28 +12,29 @@ No pip packages, external scanners, cloud services, API keys, CDNs, remote fonts
 
 ## Quick start
 
-Clone and run the bundled offline fixture, a scoped scan, or the local UI from the repository root:
-
 ```bash
-git clone https://github.com/mobadawyx4/BundleScope.git
-cd BundleScope
-python3 bundlescope.py --local-dir fixtures/site --out /tmp/bundlescope-demo
+git clone https://github.com/mobadawyx4/js-secret-scanner.git
+cd js-secret-scanner
+python3 js-secret-scanner.py https://app.example.com
+python3 js-secret-scanner.py --ui
 ```
+
+`js-secret-scanner.py` is the main entry point. `bundlescope.py` remains a compatibility shim for existing users and scripts; the internal package name and `~/.bundlescope` state directory are kept for compatibility.
 
 ### 1. One-command offline demo
 
 Run the bundled fixture site through the full collect → analyze → report pipeline:
 
 ```bash
-python3 bundlescope.py --local-dir fixtures/site --out /tmp/bundlescope-demo
+python3 js-secret-scanner.py --local-dir fixtures/site --out /tmp/js-secret-scanner-demo
 ```
 
-Open `/tmp/bundlescope-demo/report.html`, or inspect `findings.json`, `endpoints.csv` and `summary.md`.
+Open `/tmp/js-secret-scanner-demo/report.html`, or inspect `findings.json`, `endpoints.csv` and `summary.md`.
 
 ### 2. Start the local UI
 
 ```bash
-python3 bundlescope.py --ui
+python3 js-secret-scanner.py --ui
 ```
 
 - Binds **only** to `127.0.0.1`; default port `8765`.
@@ -44,7 +45,7 @@ python3 bundlescope.py --ui
 ### 3. Scan a real in-scope target
 
 ```bash
-python3 bundlescope.py https://app.example.com --scope scope.txt --out bundlescope-out-app
+python3 js-secret-scanner.py https://app.example.com --scope scope.txt --out js-secret-scanner-out-app
 ```
 
 `scope.txt` contains one host per line (`app.example.com`, optionally `*.example.com` or host:port). Exact-host scope is the default. Add `--include-subdomains` only when explicitly authorized.
@@ -77,7 +78,7 @@ python3 bundlescope.py https://app.example.com --scope scope.txt --out bundlesco
 ## CLI reference
 
 ```
-python3 bundlescope.py [target] [options]
+python3 js-secret-scanner.py [target] [options]
 ```
 
 | Area | Options |
@@ -172,7 +173,7 @@ Each run writes to `<out>` (or the UI state run directory):
 
 ## Suppressions, notes and diffs
 
-- Suppressions and analyst notes are stored per domain under the state directory (default `~/.bundlescope`, override with `--state-dir`).
+- Suppressions and analyst notes are stored per domain under the state directory (default `~/.bundlescope`, kept for compatibility; override with `--state-dir`).
 - Suppression modes:
   - fingerprint (optionally tagged with the rule name),
   - rule + path (applies across scans for a matching source path or URL path; `*` wildcards are supported).
@@ -183,12 +184,12 @@ Each run writes to `<out>` (or the UI state run directory):
 
 ## Local web UI
 
-Start with `python3 bundlescope.py --ui` (or `python3 bundlescope.py --ui --port 8770 --no-open`).
+Start with `python3 js-secret-scanner.py --ui` (or `python3 js-secret-scanner.py --ui --port 8770 --no-open`).
 
 **Security model**
 
 - Loopback binding only (`127.0.0.1`), default port `8765`.
-- Per-process random access token via `?token=` or `X-BundleScope-Token`.
+- Per-process random access token via `?token=` or `X-BundleScope-Token` (header name kept for compatibility).
 - Per-process CSRF token from `/api/state`, required on all state-changing requests via `X-CSRF-Token`.
 - Strict Host allowlist (`127.0.0.1:<port>`, `localhost:<port>`), Origin/Referer/Sec-Fetch-Site checks, no CORS, `OPTIONS` rejected.
 - Security headers include CSP with `default-src 'self'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`.
@@ -238,7 +239,7 @@ Start with `python3 bundlescope.py --ui` (or `python3 bundlescope.py --ui --port
 
 ## Watch mode
 
-- **CLI**: `python3 bundlescope.py https://app.example.com --scope scope.txt --watch 300 --out bundlescope-watch` rescans in-process with `diff_from` pointing at the previous run, printing change summaries. Stop with Ctrl+C.
+- **CLI**: `python3 js-secret-scanner.py https://app.example.com --scope scope.txt --watch 300 --out js-secret-scanner-watch` rescans in-process with `diff_from` pointing at the previous run, printing change summaries. Stop with Ctrl+C.
 - **UI**: `POST /api/watch` with `{"interval_seconds": 300, "config": <scan payload>}`; `GET /api/watch` returns status/events; `DELETE /api/watch` stops it. Interval must be an integer 1–604800 seconds. Runs only while the UI process is alive; no cron/systemd/webhook/external notification is installed.
 
 ---
@@ -276,8 +277,9 @@ Test modules cover:
 ## Project layout
 
 ```
-bundlescope.py                 single-command entry point
-bundlescope/
+js-secret-scanner.py           main entry point
+bundlescope.py                 compatibility shim for existing invocations
+bundlescope/                   internal package (name kept for compatibility)
   cli.py                       CLI, watch loop, export handling
   pipeline.py                  shared scan pipeline, scope resolution, cancellation
   models.py, redact.py         data models, masking/redaction

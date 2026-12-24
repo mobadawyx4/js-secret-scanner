@@ -1,11 +1,11 @@
-"""Self-contained HTML/CSS/JS for the BundleScope local UI (no external assets)."""
+"""Self-contained HTML/CSS/JS for the js-secret-scanner local UI (no external assets)."""
 
 UI_HTML = r'''<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BundleScope</title>
+<title>js-secret-scanner</title>
 <style>
 :root{color-scheme:dark;--bg:#0e1116;--panel:#161b22;--panel2:#11161c;--fg:#e6edf3;--muted:#9aa7b4;--line:#2a3340;--accent:#4f8cff;--accent2:#2f6fe0;--danger:#e5534b;--warn:#d29922;--ok:#3fb950;--crit:#ff6b61;--high:#ff9f43;--med:#e3b341;--low:#8fa3b8;--info:#58a6ff;--chip:#1f2937;--shadow:0 8px 26px rgba(0,0,0,.35)}
 html[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--panel:#ffffff;--panel2:#f8fafc;--fg:#1b2430;--muted:#5b6775;--line:#d7dee7;--accent:#1a56db;--accent2:#1648b8;--danger:#c0392b;--warn:#9a6700;--ok:#1a7f37;--crit:#b42318;--high:#c4320a;--med:#a15c07;--low:#475467;--info:#175cd3;--chip:#eef2f7;--shadow:0 6px 20px rgba(20,30,50,.08)}
@@ -114,7 +114,7 @@ html[dir="rtl"] .mono,html[dir="rtl"] code,html[dir="rtl"] pre,html[dir="rtl"] .
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">BundleScope <span class="tag" data-i18n="localTag"></span></div>
+  <div class="brand">js-secret-scanner <span class="tag" data-i18n="localTag"></span></div>
   <div class="top-actions">
     <span id="session-note" class="tag" data-i18n="sessionTag"></span>
     <button id="theme-btn" type="button" title="Theme"></button>
@@ -249,7 +249,7 @@ let SCOPE_TIMER = null;
 const I18N = {
 en: {
  localTag:"local · stdlib only", sessionTag:"per-session token", themeDark:"Light theme", themeLight:"Dark theme", langButton:"العربية",
- homeTitle:"JavaScript bundle & secret triage", homeSub:"Enter one domain or URL. BundleScope collects in-scope HTML, JavaScript, chunks, manifests, source maps and JSON, triages secrets/review items, and maps endpoints. Out-of-scope hosts are never requested.",
+ homeTitle:"JavaScript bundle & secret triage", homeSub:"Enter one domain or URL. js-secret-scanner collects in-scope HTML, JavaScript, chunks, manifests, source maps and JSON, triages secrets/review items, and maps endpoints. Out-of-scope hosts are never requested.",
  targetLabel:"Domain or URL", scan:"Scan", scanBusy:"Scanning…", includeSubdomains:"Include subdomains", includeSubdomainsHint:"Default OFF. Only the exact host (and any extra scope hosts) is in scope unless enabled.",
  advanced:"Advanced options", preset:"Preset", quick:"Quick", standard:"Standard", deep:"Deep", depth:"Page-link depth", maxFiles:"Max files", maxPages:"Max pages", rate:"Requests / second", timeout:"Timeout (s)", retries:"Retries", extraHosts:"Extra scope hosts", extraHostsHint:"Comma-separated in-scope hosts (exact hosts unless subdomains are enabled). Example: api.example.com, cdn.example.com", snapshot:"Save raw snapshot", snapshotHint:"Stores downloaded bytes under snapshot/ for resumable scans and diffs. Snapshot blobs are raw evidence; reports stay redacted.", showSecrets:"Start run with raw reveal available (show secrets)", showSecretsHint:"Advanced: marks this run as allowed to reveal raw values on explicit click. Reports default to masked values; raw values are stored only for this run.", jsonInputs:"Optional JSON inputs", jsonInputsHint:"Upload or paste JSON; type is auto-detected: scope, seed URLs, HAR, scan config, custom rules, suppressions, previous findings. Limits: 5 MB / depth 64. Custom rules are validated regex data, never executed.", pasteJson:"Paste JSON", validateAdd:"Validate & add", jsonInputsList:"Imported JSON inputs", noJsonInputs:"No JSON inputs added.", remove:"Remove", homeHint:"Scope is enforced before every request; redirects and referenced assets outside scope are only listed.", effectiveScope:"Effective scope", scopeEmpty:"Enter a domain or URL to preview the effective scope.", scopeLocal:"Local only", scopePreviewErrors:"Scope/input messages",
  liveProgress:"Live scan progress", cancel:"Cancel", canceling:"Canceling…", phase:"Phase", queued:"Queued", running:"Running", collect:"Collecting", analyze:"Analyzing", complete:"Complete", done:"Done", canceled:"Canceled", failed:"Failed",
@@ -269,7 +269,7 @@ en: {
 },
 ar: {
  localTag:"محلي · مكتبة بايثون القياسية فقط", sessionTag:"رمز جلسة مؤقت", themeDark:"الوضع الفاتح", themeLight:"الوضع الداكن", langButton:"English",
- homeTitle:"فحص حزم جافاسكربت والأسرار المضمنة", homeSub:"أدخل نطاقاً واحداً أو رابطاً. يجمع BundleScope صفحات HTML وملفات جافاسكربت والخرائط والمخططات و JSON داخل النطاق فقط، ويصنّف الأسرار وعناصر المراجعة ويستخرج نقاط النهاية. لا تُطلب أي مضيفات خارج النطاق إطلاقاً.",
+ homeTitle:"فحص حزم جافاسكربت والأسرار المضمنة", homeSub:"أدخل نطاقاً واحداً أو رابطاً. يجمع js-secret-scanner صفحات HTML وملفات جافاسكربت والخرائط والمخططات و JSON داخل النطاق فقط، ويصنّف الأسرار وعناصر المراجعة ويستخرج نقاط النهاية. لا تُطلب أي مضيفات خارج النطاق إطلاقاً.",
  targetLabel:"النطاق أو الرابط", scan:"ابدأ الفحص", scanBusy:"جارٍ الفحص…", includeSubdomains:"تضمين النطاقات الفرعية", includeSubdomainsHint:"معطّل افتراضياً. النطاق المحدد فقط (والمضيفات الإضافية) داخل النطاق ما لم يُفعّل.", advanced:"خيارات متقدمة", preset:"الإعداد المسبق", quick:"سريع", standard:"قياسي", deep:"عميق", depth:"عمق روابط الصفحات", maxFiles:"أقصى عدد ملفات", maxPages:"أقصى عدد صفحات", rate:"طلبات / ثانية", timeout:"المهلة (ثانية)", retries:"إعادة المحاولة", extraHosts:"مضيفات نطاق إضافية", extraHostsHint:"مضيفات داخل النطاق مفصولة بفواصل. مثال: api.example.com, cdn.example.com", snapshot:"حفظ اللقطة الخام", snapshotHint:"يحفظ الملفات المنزّلة تحت snapshot/ للاستئناف والمقارنة. اللقطة دليل خام أما التقارير فتبقى مموّهة.", showSecrets:"بدء الفحص مع إمكانية كشف القيم الخام", showSecretsHint:"متقدم: يسمح بكشف القيم الخام بنقرة صريحة فقط. التقارير تبقى مموّهة افتراضياً والقيم الخام تُحفظ لهذه الجولة فقط.", jsonInputs:"مدخلات JSON اختيارية", jsonInputsHint:"ارفع أو الصق JSON وسيُكتشف النوع تلقائياً: نطاق، روابط بذور، HAR، إعدادات فحص، قواعد مخصصة، استثناءات، نتائج سابقة. الحد 5 ميغابايت والعمق 64. القواعد المخصصة بيانات regex يتم التحقق منها ولا تُنفّذ أبداً.", pasteJson:"لصق JSON", validateAdd:"تحقق وأضف", jsonInputsList:"مدخلات JSON المضافة", noJsonInputs:"لا توجد مدخلات JSON.", remove:"إزالة", homeHint:"يُفرض النطاق قبل كل طلب؛ التحويلات والموارد الخارجية تُسجّل فقط ولا تُطلب.", effectiveScope:"النطاق الفعلي", scopeEmpty:"أدخل نطاقاً أو رابطاً لمعاينة النطاق الفعلي.", scopeLocal:"محلي فقط", scopePreviewErrors:"رسائل النطاق/المدخلات",
  liveProgress:"تقدم الفحص المباشر", cancel:"إلغاء", canceling:"جارٍ الإلغاء…", phase:"المرحلة", queued:"في الانتظار", running:"قيد التشغيل", collect:"الجمع", analyze:"التحليل", complete:"اكتمل", done:"تم", canceled:"ملغى", failed:"فشل",
  pages:"الصفحات", jsFiles:"ملفات JS", maps:"خرائط المصدر", jsonFiles:"JSON / المخططات", mb:"الميغابايت المخزنة", queue:"قائمة الانتظار", skippedOutOfScope:"خارج النطاق (محجوب)", elapsed:"الزمن (ث)", current:"الحالي",
@@ -1016,7 +1016,7 @@ async function refreshState(){
 async function exportZip(includeSnapshot){
   if (!CURRENT_RUN_ID) return;
   if (includeSnapshot && !confirm(t("exportSnapshotWarn"))) return;
-  await downloadFromApi("/api/runs/" + encodeURIComponent(CURRENT_RUN_ID) + "/export.zip" + (includeSnapshot ? "?include_snapshot=1" : ""), "bundlescope-" + CURRENT_RUN_ID + (includeSnapshot ? "-with-snapshot" : "") + ".zip");
+  await downloadFromApi("/api/runs/" + encodeURIComponent(CURRENT_RUN_ID) + "/export.zip" + (includeSnapshot ? "?include_snapshot=1" : ""), "js-secret-scanner-" + CURRENT_RUN_ID + (includeSnapshot ? "-with-snapshot" : "") + ".zip");
 }
 function bindStatic(){
   $("scan-form").addEventListener("submit", startScan);

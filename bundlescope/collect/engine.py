@@ -39,7 +39,7 @@ class CollectOptions:
     max_file_bytes: int = 10 * 1024 * 1024
     max_total_bytes: int = 250 * 1024 * 1024
     backoff_base: float = 0.5
-    user_agent: str = "BundleScope/0.1"
+    user_agent: str = "js-secret-scanner/0.1"
     auth_headers: Dict[str, str] = field(default_factory=dict)
     auth_origins: List[str] = field(default_factory=list)
     cancel_event: Any = None

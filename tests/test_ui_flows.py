@@ -348,7 +348,7 @@ class ScanDashboardTests(UIFlowBase):
                          "diff.json"}.issubset(names))
         self.assertFalse(any(n.startswith("snapshot/") for n in names))
         self.assertNotIn(STRIPE_LIVE_PREFIX.encode(), b"".join(z.read(n) for n in names if n != "snapshot/manifest.json"))
-        self.assertIn(b"Redacted BundleScope export", z.read("README.txt"))
+        self.assertIn(b"Redacted js-secret-scanner export", z.read("README.txt"))
         # Explicit snapshot ZIP includes warning and raw blobs, reports remain redacted.
         s, hs, raw = self.ui.request("GET", "/api/runs/%s/export.zip?include_snapshot=1" % run_id)
         self.assertEqual(s, 200)
